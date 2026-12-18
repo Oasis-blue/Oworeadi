@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>OwoReadi wireframe</title>
+<meta name="claude:search" content="Clickable black-and-white wireframe prototype of OwoReadi, a mobile finance-readiness app for nano-business owners in Lagos. Seven screens: language choice, business profile, readiness score, sales and expense tracker, lessons, funding document checklist and lender directory. Looks like a low-fidelity grayscale app mockup.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#fff;--fg:#000;--mid:#777;--lt:#e4e4e4;--pg:#f2f2f2;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#fff;--fg:#000;--pg:#e9e9e9}}
+:root[data-theme="dark"]{--bg:#fff;--fg:#000}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--pg);color:var(--fg);font:16px/1.4 "Helvetica Neue",Arial,sans-serif}
+#app{max-width:420px;margin:0 auto;min-height:100vh;background:var(--bg);border-inline:2px solid var(--fg);display:flex;flex-direction:column}
+header{display:flex;align-items:center;gap:8px;padding:12px 14px;border-bottom:2px solid var(--fg);position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5}
+header b{font-size:20px;flex:1}
+select,button,input{font:inherit;color:var(--fg)}
+select{border:2px solid var(--fg);background:var(--bg);padding:8px;min-height:44px;border-radius:8px}
+main{flex:1;padding:16px 14px 96px;display:flex;flex-direction:column;gap:14px}
+h2{margin:0;font-size:22px}
+.row{display:flex;gap:10px;align-items:center}
+.sp{flex:1}
+.box{border:2px solid var(--fg);border-radius:10px;padding:12px;background:var(--bg)}
+.dash{border-style:dashed}
+.btn{min-height:52px;border:2px solid var(--fg);background:var(--bg);border-radius:10px;padding:8px 14px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;width:100%}
+.btn.pri,.sel{background:var(--fg);color:var(--bg)}
+.ic{width:44px;height:44px;flex:none;border:2px solid var(--fg);border-radius:50%;background:var(--bg);display:grid;place-items:center;cursor:pointer;padding:0}
+.ic svg,.btn svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.x{border:2px solid var(--fg);background:repeating-linear-gradient(45deg,var(--bg) 0 8px,var(--lt) 8px 9px);display:grid;place-items:center;font-weight:700;color:var(--mid)}
+.bar{height:18px;border:2px solid var(--fg);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--fg)}
+.circ{width:130px;height:130px;border-radius:50%;border:2px solid var(--fg);display:grid;place-items:center;text-align:center;background:conic-gradient(var(--fg) var(--p),var(--lt) 0);position:relative;flex:none}
+.circ span{position:absolute;inset:14px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-size:26px;font-weight:700;line-height:1}
+.circ small{display:block;font-size:12px;font-weight:400}
+.tag{border:2px solid var(--fg);border-radius:20px;padding:2px 10px;font-size:13px;white-space:nowrap}
+.chip{min-height:44px;padding:0 16px;border:2px solid var(--fg);border-radius:22px;background:var(--bg);cursor:pointer;font-weight:600;white-space:nowrap}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cb{width:28px;height:28px;border:2px solid var(--fg);border-radius:6px;flex:none;display:grid;place-items:center;font-weight:900}
+input[type=text],input[type=number]{width:100%;min-height:52px;border:2px solid var(--fg);border-radius:10px;padding:0 12px;background:var(--bg)}
+.big{font-size:32px;font-weight:700}
+nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:420px;display:grid;grid-template-columns:repeat(5,1fr);border-top:2px solid var(--fg);background:var(--bg);padding-bottom:env(safe-area-inset-bottom,0px);z-index:6}
+nav button{border:0;background:var(--bg);min-height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12px;cursor:pointer}
+nav button svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+nav button.on{background:var(--fg);color:var(--bg)}
+#toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:var(--fg);color:var(--bg);padding:10px 16px;border-radius:10px;font-weight:700;display:none;z-index:9}
+.note{font-size:14px;color:var(--mid)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--fg);outline-offset:2px}
+</style></head><body>
+<div id="app"><header id="top"></header><main id="m"></main></div>
+<nav id="nav" hidden></nav><div id="toast"></div>
+<script>
+const P={speaker:'<path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 9a4 4 0 010 6M19 6a8 8 0 010 12"/>',mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/>',home:'<path d="M3 11l9-8 9 8v10H3z"/>',swap:'<path d="M4 8h14l-4-4M20 16H6l4 4"/>',book:'<path d="M4 4h7a2 2 0 012 2v14a2 2 0 00-2-2H4zM20 4h-7v16h7z"/>',doc:'<path d="M6 3h8l4 4v14H6zM14 3v4h4M9 13h6M9 17h6"/>',coin:'<circle cx="12" cy="12" r="9"/><path d="M9 9h6M9 13h6M12 7v10"/>',info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>',food:'<path d="M6 3v8M10 3v8M6 7h4M8 11v10M17 3c-2 2-2 8 0 9v9"/>',shop:'<path d="M4 9l2-5h12l2 5zM5 9v11h14V9"/>',cut:'<circle cx="6" cy="7" r="3"/><circle cx="6" cy="17" r="3"/><path d="M8 9l12 9M8 15L20 6"/>',tool:'<path d="M14 6a4 4 0 005 5l-9 9-4-4z"/>',dots:'<circle cx="6" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="18" cy="12" r="1.5"/>',bus:'<rect x="4" y="4" width="16" height="13" rx="2"/><path d="M4 11h16M8 20v-3M16 20v-3"/>',home2:'<path d="M3 10l9-7 9 7M5 9v11h14V9"/>',box:'<path d="M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10"/>',play:'<path d="M7 4l13 8-13 8z"/>',chev:'<path d="M9 6l6 6-6 6"/>'};
+const I=(n,s)=>`<svg viewBox="0 0 24 24"${s?` style="width:${s}px;height:${s}px"`:''}>${P[n]}</svg>`;
+const T={English:{ch:'Choose your language',go:'Continue',nav:['Home','Track','Learn','Docs','Funding']},Pidgin:{ch:'Choose your language',go:'Go front',nav:['Home','Money','Learn','Papers','Loan']},Yoruba:{ch:'Yan èdè rẹ',go:'Tẹ̀síwájú',nav:['Ilé','Owó','Kọ́','Ìwé','Owó àtìlẹ́yìn']},Igbo:{ch:'Họrọ asụsụ gị',go:'Gaa n’ihu',nav:['Ụlọ','Ego','Mụta','Akwụkwọ','Mgbazinye']},Hausa:{ch:'Zaɓi yarenka',go:'Ci gaba',nav:['Gida','Kuɗi','Koyi','Takardu','Lamuni']}};
+const S={lang:'English',screen:'welcome',step:1,tab:'in',open:null,lesson:null,filter:'All',audio:true,done:{},docs:[1,1,0,0,0],consent:0,fo:null,biz:'',kind:'Food',rng:'₦5k–20k',cat:'Sales',entries:[['box','Stock','Today',4500,0],['coin','Sales','Today',12000,1],['bus','Transport','Yesterday',1500,0]]};
+const L=()=>T[S.lang];
+const tabs=[['home','home'],['track','swap'],['learn','book'],['docs','doc'],['fund','coin']];
+const spk=(t)=>`<button class="ic" aria-label="Listen" onclick="say('${t||'Reading aloud'}')">${I('speaker')}</button>`;
+function say(t){if(!S.audio)return toast('Audio is off');toast('▶ Playing: '+t)}
+function toast(t){const e=document.getElementById('toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',1600)}
+function go(s){S.screen=s;S.open=null;S.lesson=null;render();scrollTo(0,0)}
+function R(){const t=document.getElementById('top');t.innerHTML=`<b>OwoReadi</b><select aria-label="Language" onchange="S.lang=this.value;render()">${Object.keys(T).map(l=>`<option${l==S.lang?' selected':''}>${l}</option>`).join('')}</select><button class="ic" aria-label="Audio on or off" style="${S.audio?'':'background:var(--lt)'}" onclick="S.audio=!S.audio;toast(S.audio?'Audio on':'Audio off');render()">${I('speaker')}</button>`}
+const DN=['NIN','BVN','Business bank account','CAC registration','3–6 months sales record'];
+const score=()=>10+Object.keys(S.done).length*10+S.docs.filter(Boolean).length*12;
+function tk(i){if(i==4)return toast('Ticks itself after 3 sales entries (demo)');S.docs[i]^=1;render()}
+const vw={
+welcome(){return `<div class="x" style="height:120px">LOGO</div><div class="row"><h2 class="sp">${L().ch}</h2>${spk(L().ch)}</div><div class="grid">${Object.keys(T).map(l=>`<button class="btn ${l==S.lang?'sel':''}" style="min-height:72px" onclick="S.lang='${l}';render()">${l}</button>`).join('')}</div><div class="note">Translations are placeholders until checked by native speakers.</div><button class="btn pri" onclick="S.step=1;go('onboard')">${L().go}</button>`},
+onboard(){const k=[['Food','food'],['Retail/Trading','shop'],['Fashion/Tailoring','cut'],['Services','tool'],['Other','dots']],r=['Under ₦5k','₦5k–20k','₦20k–50k','Over ₦50k'];
+const q=(a,b)=>`<div class="row"><b class="sp">${a}</b>${spk(a)}</div>${b}`;
+const st={1:q('Business name',`<input type="text" placeholder="e.g. Mama Ngozi Foods" value="${S.biz}" oninput="S.biz=this.value"><div class="row"><div class="x" style="width:52px;height:52px">X</div><span class="note">Add shop photo (optional)</span></div>`),
+2:q('Type of business',`<div class="grid">${k.map(([n,i])=>`<button class="btn ${S.kind==n?'sel':''}" style="flex-direction:column;min-height:84px" onclick="S.kind='${n}';render()">${I(i)}${n}</button>`).join('')}</div>`),
+3:q('Where in Lagos?',`<select style="width:100%;min-height:52px"><option>Choose area</option><option>Ikeja</option><option>Yaba</option><option>Surulere</option><option>Ikorodu</option><option>Other</option></select>`)+q('Daily sales (about)',`<div class="grid">${r.map(n=>`<button class="btn ${S.rng==n?'sel':''}" onclick="S.rng='${n}';render()">${n}</button>`).join('')}</div>`)};
+return `<div class="note">Step ${S.step} of 3</div><div class="bar"><i style="width:${S.step*33.3}%"></i></div>${st[S.step]}<div class="row" style="margin-top:auto">${S.step>1?`<button class="btn" onclick="S.step--;render()">Back</button>`:''}<button class="btn pri" onclick="${S.step<3?'S.step++;render()':"go('home')"}">${S.step<3?'Next':'Finish &amp; See My Score'}</button></div>`},
+home(){const n=S.entries,i=n.filter(e=>e[4]).reduce((a,e)=>a+e[3],0),o=n.filter(e=>!e[4]).reduce((a,e)=>a+e[3],0),sc=score();
+const c=(t,s)=>`<button class="box row" style="width:100%;text-align:left;min-height:64px;background:var(--bg);cursor:pointer" onclick="${s}"><span class="cb"></span><b class="sp">${t}</b>${I('chev')}</button>`;
+return `<div class="box row"><div class="circ" style="--p:${sc*3.6}deg"><span>${sc}<small>/ 100</small></span></div><div class="sp"><b>${sc>=80?'Loan Ready':sc>=50?'Getting Ready':'Just Starting'}</b><div class="note">You are on your way. Keep your records daily.</div></div>${spk('Your score is '+sc)}</div>
+<div class="grid"><div class="box">Money In<br>Today<div class="big">₦${i.toLocaleString()}</div></div><div class="box">Money Out<br>Today<div class="big">₦${o.toLocaleString()}</div></div></div><b>Next steps</b>${c("Record today’s sales","S.tab='in';go('track')")}${c('Complete 1 lesson',"go('learn')")}${c(S.docs.indexOf(0)<0?'All documents ticked':'Get your '+DN[S.docs.indexOf(0)],"go('docs')")}`},
+track(){const out=S.tab=='out',cats=out?[['box','Stock'],['bus','Transport'],['food','Food'],['home2','Rent']]:[['coin','Sales'],['shop','Retail'],['tool','Service'],['dots','Other']];
+return `<div class="row"><h2 class="sp">Daily records</h2>${spk('Daily records')}</div><div class="tabs"><button class="btn ${out?'':'pri'}" onclick="S.tab='in';S.cat='Sales';render()">Money In (Sales)</button><button class="btn ${out?'pri':''}" onclick="S.tab='out';S.cat='Stock';render()">Money Out (Expenses)</button></div>
+<div class="box"><b>Amount (₦)</b><div class="row" style="margin-top:8px"><input id="amt" type="number" inputmode="numeric" placeholder="0" style="font-size:28px;font-weight:700"><button class="ic" aria-label="Speak amount" onclick="say('Say the amount')">${I('mic')}</button></div><b style="display:block;margin:12px 0 8px">What for?</b><div class="grid" style="grid-template-columns:repeat(4,1fr)">${cats.map(([i,n])=>`<button class="btn ${S.cat==n?'sel':''}" style="flex-direction:column;font-size:12px;padding:6px 2px;min-height:68px" onclick="S.cat='${n}';render()">${I(i)}${n}</button>`).join('')}</div><button class="btn pri" style="margin-top:12px" onclick="sv()">Save</button></div>
+<b>Recent entries</b>${S.entries.map(e=>`<div class="box row">${I(e[0],26)}<div class="sp"><b>${e[1]}</b><div class="note">${e[2]}</div></div><b>${e[4]?'+':'−'}₦${e[3].toLocaleString()}</b></div>`).join('')}`},
+learn(){const ls=[['Separating business &amp; personal money','2 min'],['How to price your goods','3 min'],['Understanding business loans','3 min']];
+if(S.lesson!==null){const[t,d]=ls[S.lesson];return `<button class="btn" style="width:auto;align-self:flex-start" onclick="S.lesson=null;render()">← Back</button><h2>${t}</h2><div class="x" style="height:160px">ILLUSTRATION</div><ul style="font-size:18px;line-height:1.7;padding-left:22px;margin:0"><li>Keep one pocket for the shop</li><li>Pay yourself a small fixed amount</li><li>Write down every naira</li></ul><div class="box row"><button class="ic" onclick="say('Lesson')">${I('play')}</button><div class="bar sp"><i style="width:30%"></i></div><span class="note">${d}</span></div><button class="btn pri" onclick="S.done[${S.lesson}]=1;S.lesson=null;toast('Lesson done');render()">Mark as Done</button>`}
+return `<div class="row"><h2 class="sp">Learn</h2>${spk('Lessons')}</div>`+ls.map(([t,d],i)=>`<div class="box row" onclick="S.lesson=${i};render()" style="cursor:pointer"><div class="x" style="width:52px;height:52px">X</div><div class="sp"><b>${t}</b><div class="row" style="margin-top:6px"><span class="tag">${d}</span></div></div>${spk(t)}<span class="cb">${S.done[i]?'✓':''}</span></div>`).join('')},
+docs(){const d=[['NIN','National Identification Number','Dial *346# or visit a NIMC office with a valid ID.'],['BVN','Bank Verification Number','Dial *565*0# on the phone number linked to your bank.'],['Business bank account','A bank account for the shop only','Visit any bank with your ID. Ask for a business or savings account.'],['CAC registration','Business name registered with government','Register your business name at the CAC office or online.'],['3–6 months sales record','Linked from your Daily records','Record sales every day. This ticks itself when you have enough (demo: 3 entries).']],n=S.docs.filter(Boolean).length;
+return `<div class="row"><h2 class="sp">My documents</h2>${spk('Documents')}</div><b>${n} of 5 documents ready</b><div class="bar"><i style="width:${n*20}%"></i></div>`+d.map(([t,s,h],i)=>`<div class="box"><div class="row"><button class="cb" aria-label="Tick" onclick="tk(${i})">${S.docs[i]?'✓':''}</button>${I('doc',26)}<div class="sp" onclick="S.open=S.open===${i}?null:${i};render()" style="cursor:pointer"><b>${t}</b><div class="note">${s}</div></div>${spk(t)}</div>${S.open===i?`<div class="box dash" style="margin-top:10px"><b>How to get this</b><div>${h}</div></div>`:''}</div>`).join('')},
+fund(){const f=['All','Grants','Micro-Loans','Lagos State Schemes'],sc=score(),
+c=[['Lagos Micro-Business Grant','Grants','₦50k–200k',[0,1]],['Nano Trader Loan','Micro-Loans','₦20k–500k',[4]],['Lagos Market Support Scheme','Lagos State Schemes','₦100k–1m',[3]]].filter(x=>S.filter=='All'||x[1]==S.filter),
+ok=x=>x[3].every(i=>S.docs[i]),rd=c.filter(ok).length;
+return `<div class="box row"><div class="sp"><b>Score ${sc} / 100</b><div class="note">${rd} of ${c.length} ready to apply</div></div>${spk('Your options')}</div><div class="chips">${f.map(x=>`<button class="chip ${S.filter==x?'sel':''}" onclick="S.filter='${x}';render()">${x}</button>`).join('')}</div>`+c.map(x=>{const[n,,a,r]=x,m=ok(x);return `<div class="box"><div class="row"><div class="x" style="width:52px;height:52px">LOGO</div><b class="sp">${n}</b>${spk(n)}</div><div style="margin:10px 0;display:grid;gap:6px"><div class="row">${I('coin',22)}${a}</div><div class="row">${I('doc',22)}${r.map(i=>DN[i]).join(', ')}</div><div class="row">${I('info',22)}<span class="tag" style="${m?'background:var(--fg);color:var(--bg)':''}">${m?'Ready':'Need: '+r.filter(i=>!S.docs[i]).map(i=>DN[i]).join(', ')}</span></div></div><button class="btn" onclick="S.fo=S.fo=='${n}'?null:'${n}';render()">View Requirements</button>${S.fo==n?`<div class="box dash" style="margin-top:10px"><b>You need</b>${r.map(i=>`<div class="row" style="margin-top:6px"><span class="cb">${S.docs[i]?'✓':''}</span>${DN[i]}</div>`).join('')}</div>`:''}</div>`}).join('')+`<div class="box"><b>Share with a lender</b><div class="note">Lenders only see your score and checklist after you agree.</div><div class="row" style="margin-top:10px"><button class="cb" aria-label="Agree" onclick="S.consent^=1;render()">${S.consent?'✓':''}</button><span class="sp">I agree to share my readiness with lenders</span></div><button class="btn pri" style="margin-top:10px" onclick="S.consent?toast('Shared with lender (demo)'):toast('Tick the box first')">Share my readiness</button></div>`}};
+function sv(){const a=+document.getElementById('amt').value;if(!a)return toast('Type an amount first');S.entries.unshift([S.tab=='out'?'box':'coin',S.cat,'Today',a,S.tab=='in'?1:0]);toast('Saved');render()}
+function render(){S.docs[4]=S.entries.filter(e=>e[4]).length>=3?1:0;R();const nv=document.getElementById('nav'),app=['home','track','learn','docs','fund'];
+nv.hidden=!['home','track','learn','docs','fund'].includes(S.screen);
+nv.innerHTML=tabs.map(([k,i],j)=>`<button class="${S.screen==k?'on':''}" onclick="go('${k}')">${I(i)}${L().nav[j]}</button>`).join('');
+document.getElementById('m').innerHTML=vw[S.screen]()}
+render();
+</script></body></html>
